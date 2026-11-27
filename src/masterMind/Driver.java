@@ -1,20 +1,21 @@
 package masterMind;
 
 import java.util.Scanner;
+import java.util.Random;
 
 public class Driver {
 	public static void main(String[] args) {
-		Scanner console = new Scanner(System.in);
-
-		// opzet van spel
-
-		String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
+		
+		Code codes = new Code();
+		userInput inputs = new userInput();
+		
+		// opzet van het spel
+		
+		String[] code = codes.maakWillekeurigeCode();
+		
 		String[] kleurenCheck = { "wit", "niks", "zwart" };
 
-		String[] pogingen = new String[4];
 		String[] checks = new String[4];
-
-		String[] code = { kleuren[4], kleuren[3], kleuren[3], kleuren[3] };
 
 		boolean heeftGewonnen = false;
 
@@ -23,10 +24,8 @@ public class Driver {
 		for (int ronde = 0; ronde < 10; ronde++) {
 			System.out.println(" ");
 			System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
-
-			for (int index = 0; index < 4; index++) {
-				pogingen[index] = console.next();
-			}
+			
+			String[] pogingen = inputs.vraagUserInput();
 
 			for (int numering = 0; numering < 4; numering++) {
 				checks[numering] = kleurenCheck[1];
@@ -69,7 +68,8 @@ public class Driver {
 
 			} else if (ronde == 9) {
 				System.out.println(" ");
-				System.out.println("je hebt verloren! Wat jammer :(, je mag het opnieuw proberen of je mag de pot op, domme sukkel");
+				System.out.println(
+						"je hebt verloren! Wat jammer :(, je mag het opnieuw proberen of je mag de pot op, domme sukkel");
 			}
 		}
 	}
