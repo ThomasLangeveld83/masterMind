@@ -22,7 +22,7 @@ public class Driver {
 		// Begin het spel
 
 		for (int ronde = 0; ronde < 10; ronde++) {
-			System.out.println(" ");
+//			System.out.println(" ");
 			System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
 			
 			String[] pogingen = inputs.vraagUserInput();
@@ -58,6 +58,7 @@ public class Driver {
 			for (int tussenChecks = 0; tussenChecks < 4; tussenChecks++) {
 				System.out.print(checks[tussenChecks] + " ");
 			}
+			System.out.println(" ");
 
 			if (heeftGewonnen == true) {
 				System.out.println(" ");
