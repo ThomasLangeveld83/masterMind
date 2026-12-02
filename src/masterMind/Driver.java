@@ -1,8 +1,5 @@
 package masterMind;
 
-import java.util.Scanner;
-import java.util.Random;
-
 public class Driver {
 	public static void main(String[] args) {
 		
@@ -22,7 +19,7 @@ public class Driver {
 		// Begin het spel
 
 		for (int ronde = 0; ronde < 10; ronde++) {
-//			System.out.println(" ");
+
 			System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
 			
 			String[] pogingen = inputs.vraagUserInput();
