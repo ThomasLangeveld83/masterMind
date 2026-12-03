@@ -4,7 +4,7 @@ public class Driver {
 	public static void main(String[] args) {
 		
 		Code codes = new Code();
-		userInput inputs = new userInput();
+//		userInput inputs = new userInput();
 		
 		// opzet van het spel
 		
@@ -20,9 +20,8 @@ public class Driver {
 
 		for (int ronde = 0; ronde < 10; ronde++) {
 
-			System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
 			
-			String[] pogingen = inputs.vraagUserInput();
+			String[] pogingen = codes.vraagUserInput();
 
 			for (int numering = 0; numering < 4; numering++) {
 				checks[numering] = kleurenCheck[1];
@@ -52,16 +51,16 @@ public class Driver {
 			System.out.println("hier heb je de tussendoorse check: ");
 			System.out.print(" ");
 
-			for (int tussenChecks = 0; tussenChecks < 4; tussenChecks++) {
-				System.out.print(checks[tussenChecks] + " ");
+			for (String check : checks) {
+				System.out.print(check + " ");
 			}
 			System.out.println(" ");
 
 			if (heeftGewonnen == true) {
 				System.out.println(" ");
 				System.out.println("Je hebt de code gekraakt! Gefeliciteerd! Het was inderdaad: ");
-				for (int winCode = 0; winCode < 4; winCode++) {
-					System.out.print(code[winCode] + " ");
+				for (String winCode : code) {
+					System.out.print(code + " ");
 				}
 
 			} else if (ronde == 9) {
