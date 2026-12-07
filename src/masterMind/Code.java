@@ -14,13 +14,13 @@ public class Code extends Driver {
 	String[] pogingen = new String[4];
 	String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
 	String[] kleurenCheck = { "wit", "niks", "zwart" };
+	String[] randomKleuren = new String[4];
 
 	String[] checks = new String[4];
 
 	public String[] maakWillekeurigeCode() {
 		Random rand = new Random();
 
-		String[] randomKleuren = new String[4];
 		for (int randomTelling = 0; randomTelling < randomKleuren.length; randomTelling++) {
 			randomKleuren[randomTelling] = kleuren[rand.nextInt(6)];
 
@@ -36,8 +36,7 @@ public class Code extends Driver {
 	 */
 
 	public String[] vraagUserInput() {
-		String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
-
+		
 		System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
 		for (int inputMismatch = 0; inputMismatch < pogingen.length; inputMismatch++) {
 
@@ -64,28 +63,35 @@ public class Code extends Driver {
 		return pogingen;
 	}
 
-	@SuppressWarnings("unlikely-arg-type")
 	public String[] controleerKleurInCode() {
 
-		Code codes = new Code();
+		
 
 		String[] kleurenCheck = { "wit", "niks", "zwart" };
 
 		String[] checks = new String[4];
+		
+		
 
 		for (int numering = 0; numering < pogingen.length; numering++) {
 			checks[numering] = kleurenCheck[1];
 
-			if (pogingen[numering].equals(codes)) {
+			if (pogingen[numering].equals(randomKleuren[numering])) {
 				checks[numering] = kleurenCheck[2];
 			} else {
 				for (int witCheck = 0; witCheck < pogingen.length; witCheck++) {
-					if (pogingen[witCheck].equals(codes))
+					if (pogingen[witCheck].equals(randomKleuren[numering]))
 						checks[numering] = kleurenCheck[0];
 				}
 			}
 
 		}
 		return checks;
+		
 	}
+//	public String[] controleerOfUserHeeftGewonnen() {
+//		
+//		
+//		return null;
+//	}
 }

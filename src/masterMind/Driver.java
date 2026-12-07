@@ -12,19 +12,25 @@ public class Driver {
 
 		String[] kleurenCheck = { "wit", "niks", "zwart" };
 
-		String[] checks = new String[4];
+		for(String debug : code) {
+			System.out.print(debug);
+		}
+			
 
 		boolean heeftGewonnen = false;
 
 		// Begin het spel
 
 		for (int ronde = 0; ronde < 10; ronde++) {
+			
 
 			String[] pogingen = codes.vraagUserInput();
+			
+			String[] codeChecks = codes.controleerKleurInCode();
 
 			heeftGewonnen = true;
 			for (int winCheck = 0; winCheck < 4; winCheck++) {
-				if (checks[winCheck] != kleurenCheck[2]) {
+				if (codeChecks[winCheck] != kleurenCheck[2]) {
 					heeftGewonnen = false;
 				}
 			}
@@ -37,8 +43,8 @@ public class Driver {
 			System.out.println("hier heb je de tussendoorse check: ");
 			System.out.print(" ");
 
-			for (String check : checks) {
-				System.out.print(checks + " ");
+			for (String check : codeChecks) {
+				System.out.print(check + " ");
 			}
 			System.out.println(" ");
 
@@ -46,7 +52,7 @@ public class Driver {
 				System.out.println(" ");
 				System.out.println("Je hebt de code gekraakt! Gefeliciteerd! Het was inderdaad: ");
 				for (String winCode : code) {
-					System.out.print(code + " ");
+					System.out.print(winCode + " ");
 				}
 
 			} else if (ronde == 9) {
@@ -55,7 +61,7 @@ public class Driver {
 						"je hebt verloren! Wat jammer :(, je mag het opnieuw proberen of je mag de pot op, domme sukkel");
 				System.out.println("de code was: ");
 				for (String verliesCode : code) {
-					System.out.print(code + " ");
+					System.out.print(verliesCode + " ");
 
 				}
 			}
