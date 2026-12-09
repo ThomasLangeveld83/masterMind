@@ -19,7 +19,7 @@ public class Driver {
 
 		// Begin het spel
 
-		for (int ronde = 0; ronde < 10; ronde++) {
+		for (int ronde = 0; ronde < 10 && !codes.heeftGewonnen; ronde++) {
 
 			String[] pogingen = codes.vraagUserInput();
 
