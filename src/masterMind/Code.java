@@ -15,6 +15,7 @@ public class Code extends Driver {
 	String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
 	String[] kleurenCheck = { "wit", "niks", "zwart" };
 	String[] randomKleuren = new String[4];
+	boolean heeftGewonnen = false;
 
 	String[] checks = new String[4];
 
@@ -25,18 +26,18 @@ public class Code extends Driver {
 			randomKleuren[randomTelling] = kleuren[rand.nextInt(6)];
 
 		}
+		
 		return randomKleuren;
 	}
 
 	/**
 	 * user input is nodig om het spel te spelen en de kleurencode te kraken.
-	 * 
 	 * @return geeft waarde van user input (pogingen terug aan de Driver om gecheckt
 	 *         te worden.
 	 */
 
 	public String[] vraagUserInput() {
-		
+
 		System.out.println("vul 4 kleuren in, je hebt de keuze uit rood, blauw, geel, bruin, paars en groen!");
 		for (int inputMismatch = 0; inputMismatch < pogingen.length; inputMismatch++) {
 
@@ -60,18 +61,20 @@ public class Code extends Driver {
 				}
 			}
 		}
+		
 		return pogingen;
 	}
+	
+	/**
+	 * controleert de pogingen van user input hierboven doormiddel van .equals en de randomKleuren variabel vand de eerste method.
+	 * @return checks, om de user te laten zien welke pogingen wel en niet goed zijn doormiddel van niks, zwart of wit.
+	 */
 
 	public String[] controleerKleurInCode() {
-
-		
 
 		String[] kleurenCheck = { "wit", "niks", "zwart" };
 
 		String[] checks = new String[4];
-		
-		
 
 		for (int numering = 0; numering < pogingen.length; numering++) {
 			checks[numering] = kleurenCheck[1];
@@ -80,18 +83,31 @@ public class Code extends Driver {
 				checks[numering] = kleurenCheck[2];
 			} else {
 				for (int witCheck = 0; witCheck < pogingen.length; witCheck++) {
-					if (pogingen[witCheck].equals(randomKleuren[numering]))
-						checks[numering] = kleurenCheck[0];
+					if (pogingen[witCheck].equals(randomKleuren[numering])) {
+						checks[witCheck] = kleurenCheck[0];
+					}
 				}
 			}
-
 		}
+
 		return checks;
-		
 	}
-//	public String[] controleerOfUserHeeftGewonnen() {
-//		
-//		
-//		return null;
-//	}
+
+	/**
+	 * deze method zorgt ervoor dat er word gekeken dat alle checks van vorige method wel de value 'zwart' hebben gekregen en daarmee de value van heeftgewonnen terug te geven.
+	 * @param codeChecks zorgt ervoor dat de checks kunnen worden nagekegen voor de aangebonden value 'zwart'.
+	 * @return boolean heeftGewonnen om te zien of het spel is afgelopen of niet.
+	 */
+	
+	public boolean controleerOfUserHeeftGewonnen(String[] codeChecks) {
+
+		heeftGewonnen = true;
+		for (int winCheck = 0; winCheck < 4; winCheck++) {
+			if (codeChecks[winCheck] != kleurenCheck[2]) {
+				heeftGewonnen = false;
+			}
+		}
+
+		return heeftGewonnen;
+	}
 }
