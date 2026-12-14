@@ -3,7 +3,7 @@ package masterMind;
 import java.util.Random;
 import java.util.Scanner;
 
-public class Code extends Driver {
+public class Code {
 
 	Scanner sc = new Scanner(System.in);
 	
