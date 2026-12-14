@@ -4,27 +4,27 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Code extends Driver {
+
+	Scanner sc = new Scanner(System.in);
+	
+	String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
+	String[] kleurenCheck = { "wit", "niks", "zwart" };
+	String[] randomKleuren = new String[4];
+	String[] pogingen = new String[4];
+	String[] checks = new String[4];
+	boolean heeftGewonnen = false;
+	
 	/**
 	 * maakt een lijst aan met van 4 Strings (kleuren) die willekeurig genoeg worden
 	 * gekozen uit 6 verschillende kleuren. met de return word de waardes van de
 	 * lijst toegevoegd aan de Driver waarmee je het spel kan spelen.
 	 */
 
-	Scanner sc = new Scanner(System.in);
-	String[] pogingen = new String[4];
-	String[] kleuren = { "rood", "blauw", "paars", "groen", "geel", "bruin" };
-	String[] kleurenCheck = { "wit", "niks", "zwart" };
-	String[] randomKleuren = new String[4];
-	boolean heeftGewonnen = false;
-
-	String[] checks = new String[4];
-
 	public String[] maakWillekeurigeCode() {
 		Random rand = new Random();
 
 		for (int randomTelling = 0; randomTelling < randomKleuren.length; randomTelling++) {
 			randomKleuren[randomTelling] = kleuren[rand.nextInt(6)];
-
 		}
 		
 		return randomKleuren;
@@ -57,7 +57,6 @@ public class Code extends Driver {
 
 				if (geldig == false) {
 					System.out.println("sorry, maar input is niet herkend vul opnieuw een kleur in alsjeblieft");
-
 				}
 			}
 		}
@@ -72,19 +71,15 @@ public class Code extends Driver {
 
 	public String[] controleerKleurInCode() {
 
-		String[] kleurenCheck = { "wit", "niks", "zwart" };
-
-		String[] checks = new String[4];
-
 		for (int numering = 0; numering < pogingen.length; numering++) {
 			checks[numering] = kleurenCheck[1];
 
 			if (pogingen[numering].equals(randomKleuren[numering])) {
 				checks[numering] = kleurenCheck[2];
 			} else {
-				for (int witCheck = 0; witCheck < pogingen.length; witCheck++) {
-					if (pogingen[witCheck].equals(randomKleuren[numering])) {
-						checks[witCheck] = kleurenCheck[0];
+				for (String witCheck : randomKleuren) {
+					if (pogingen[numering].equals(witCheck)) {
+						checks[numering] = kleurenCheck[0];
 					}
 				}
 			}
@@ -99,12 +94,46 @@ public class Code extends Driver {
 	 * @return boolean heeftGewonnen om te zien of het spel is afgelopen of niet.
 	 */
 	
-	public boolean controleerOfUserHeeftGewonnen(String[] codeChecks) {
+	public boolean controleerOfUserHeeftGewonnen(String[] codeChecks, int ronde) {
 
 		heeftGewonnen = true;
 		for (int winCheck = 0; winCheck < 4; winCheck++) {
 			if (codeChecks[winCheck] != kleurenCheck[2]) {
 				heeftGewonnen = false;
+			}
+		}
+		
+		if (heeftGewonnen != true) {
+			System.out.println(" ");
+			System.out.println("hier heb je de tussendoorse check: ");
+			System.out.print(" ");
+		}
+
+		for (String check : codeChecks) {
+			System.out.print(check + " ");
+		}
+		
+		System.out.println(" ");
+
+		if (heeftGewonnen == true) {
+			ronde = 10;
+
+			if (heeftGewonnen == true) {
+				System.out.println(" ");
+				System.out.println("Je hebt de code gekraakt! Gefeliciteerd! Het was inderdaad: ");
+				for (String winCode : randomKleuren) {
+					System.out.print(winCode + " ");
+				}
+			}
+		}
+
+		else if (ronde == 9) {
+			System.out.println(" ");
+			System.out.println("je hebt verloren! Wat jammer :(, "
+					+ "je mag het opnieuw proberen of je mag de pot op, domme sukkel");
+			System.out.println("de code was: ");
+			for (String verliesCode : randomKleuren) {
+				System.out.print(verliesCode + " ");
 			}
 		}
 

@@ -4,62 +4,27 @@ public class Driver {
 	public static void main(String[] args) {
 
 		Code codes = new Code();
-//		userInput inputs = new userInput();
-
-		// opzet van het spel
 
 		String[] code = codes.maakWillekeurigeCode();
-
-		String[] kleurenCheck = { "wit", "niks", "zwart" };
-
+		// maak de willekeurige genoege code aan
 		
-		for (String debug : code) {
-			System.out.println(debug);
-		}
+//		for (String debug : code) {
+//			System.out.println(debug);
+//		}
 
 		// Begin het spel
 
 		for (int ronde = 0; ronde < 10 && !codes.heeftGewonnen; ronde++) {
 
 			String[] pogingen = codes.vraagUserInput();
+			//user input word aangevraagd en word gekeken of het wel een van de kleuren is die gebruikt mag worden.
 
 			String[] codeChecks = codes.controleerKleurInCode();
+			//controleert de user input van hierboven met de willekeurige code om te zien of je poging wel in de code zit.
 
-			boolean checkOfGewonnen = codes.controleerOfUserHeeftGewonnen(codeChecks);
+			boolean checkOfGewonnen = codes.controleerOfUserHeeftGewonnen(codeChecks, ronde);
+			//checkt of je wel of niet hebt gewonnen en om dan het spel af te maken of niet.
 
-			if (checkOfGewonnen != true) {
-				System.out.println(" ");
-				System.out.println("hier heb je de tussendoorse check: ");
-				System.out.print(" ");
-			}
-
-			for (String check : codeChecks) {
-				System.out.print(check + " ");
-			}
-			System.out.println(" ");
-
-			if (checkOfGewonnen == true) {
-				ronde = 10;
-
-				if (checkOfGewonnen == true) {
-					System.out.println(" ");
-					System.out.println("Je hebt de code gekraakt! Gefeliciteerd! Het was inderdaad: ");
-					for (String winCode : code) {
-						System.out.print(winCode + " ");
-					}
-				}
-			}
-
-			else if (ronde == 9) {
-				System.out.println(" ");
-				System.out.println("je hebt verloren! Wat jammer :(, "
-						+ "je mag het opnieuw proberen of je mag de pot op, domme sukkel");
-				System.out.println("de code was: ");
-				for (String verliesCode : code) {
-					System.out.print(verliesCode + " ");
-
-				}
-			}
 		}
 	}
 }
